@@ -1,0 +1,15 @@
+{
+  "name": "kimi-careers-rebuild",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static rebuild of careers.kimi.ai using HTML, Tailwind CSS and vanilla JavaScript.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/tailwind.css -o ./assets/site.css --minify",
+    "watch:css": "tailwindcss -i ./assets/tailwind.css -o ./assets/site.css --watch",
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
