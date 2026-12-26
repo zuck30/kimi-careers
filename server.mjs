@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SITE_ROOT = path.resolve(__dirname, process.argv[2] || process.env.SITE_DIR || ".");
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "127.0.0.1";
 
@@ -31,10 +32,10 @@ const CLEAN_ROUTES = new Set(["/land-on", "/about-us", "/campus", "/social"]);
 
 function resolveFile(urlPath) {
   let pathname = decodeURIComponent(urlPath.split("?")[0]);
-  if (pathname === "/") return path.join(__dirname, "index.html");
+  if (pathname === "/") return path.join(SITE_ROOT, "index.html");
   if (CLEAN_ROUTES.has(pathname)) pathname += "/";
-  const target = path.normalize(path.join(__dirname, pathname));
-  if (!target.startsWith(__dirname)) return null;
+  const target = path.normalize(path.join(SITE_ROOT, pathname));
+  if (target !== SITE_ROOT && !target.startsWith(SITE_ROOT + path.sep)) return null;
   if (!fs.existsSync(target)) return null;
   const stat = fs.statSync(target);
   if (stat.isDirectory()) {
@@ -60,5 +61,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Kimi Careers rebuild running at http://${HOST}:${PORT}`);
+  console.log(`Kimi Careers rebuild running at http://${HOST}:${PORT} (root: ${SITE_ROOT})`);
 });

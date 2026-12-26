@@ -11,15 +11,25 @@ npm start
 
 open `http://127.0.0.1:3000`. the bundled `server.mjs` serves the clean routes `/`, `/land-on`, `/about-us`, `/campus` and `/social`. any static server that resolves folder `index.html` files works as well (for example `python3 -m http.server 8080`).
 
-## build css
-
-tailwind is compiled into `assets/site.css`:
+## build
 
 ```bash
-npm run build:css
+npm run build
+npm run preview
 ```
 
-use `npm run watch:css` while editing `assets/tailwind.css` or any html / js template.
+`npm run build` compiles tailwind into `assets/site.css` and copies the deployable site into `dist/`. `npm run preview` serves `dist/` at `http://127.0.0.1:3000` so the production output can be checked locally. use `npm run watch:css` while editing `assets/tailwind.css` or any html / js template.
+
+## netlify deployment
+
+the repository is ready for netlify with zero manual settings:
+
+- `netlify.toml` sets the build command to `npm run build`, the publish directory to `dist/`, node to version 20, redirects clean routes to their trailing-slash folders, and adds security and cache headers.
+- `.nvmrc` pins node 20 for local tooling and other hosts.
+- `404.html` is included in `dist/` and netlify serves it automatically for missing paths.
+- automatic deploys work once the repository is linked to a netlify site (build command `npm run build`, publish directory `dist`). a manual deploy works with `npx netlify-cli deploy --prod --dir=dist` after the build.
+
+the html files keep `https://careers.kimi.ai` canonical links from the rebuilt site. if you attach a custom netlify domain, update the canonical and alternate links in `index.html`, `about-us/index.html`, `land-on/index.html`, `campus/index.html` and `social/index.html`.
 
 ## pages and routes
 
@@ -60,3 +70,5 @@ server.mjs                                          zero-dependency preview serv
 ```
 
 job card front images are pre-generated in `assets/scenes/land-on/jobs/generated/` from the original card template, avatars and pixel font. all copy, job data, apply links, category names and footer links match the live site.
+
+`dist/` is a generated build artifact and is ignored by git; netlify recreates it on every deploy.
